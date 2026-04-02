@@ -4,6 +4,21 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-raylib = "5.5.1"
+raylib = { version = "5.5.1", optional = true }
 serde = { version = "1.0.228", features = ["derive"] }
 serde_json = "1.0"
+
+[features]
+default = []
+client = ["dep:raylib"]
+relay = []
+
+[[bin]] 
+name = "rust_udp" 
+path = "src/main.rs" 
+required-features = ["client"]
+
+[[bin]] 
+name = "relay" 
+path = "src/bin/relay.rs" 
+required-features = ["relay"]

@@ -8,6 +8,3 @@
 * `source ~/.cargo/env`
 * `rustc --version`
 * `cargo --version`
-
-
-# rust-udp
